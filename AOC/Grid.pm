@@ -32,10 +32,30 @@ method isInbounds($row, $col)
 
 method set($row, $col, $val) { $_grid->[$row][$col] = $val; return $self; }
 
-method north($row, $col) { return ( $row > 0 ? [$row-1, $col] : undef ) }
+method north($row, $col) { return ( $row > 0               ? [$row-1, $col] : undef ) }
 method south($row, $col) { return ( $row < $self->height() ? [$row+1, $col] : undef ) }
-method west( $row, $col) { return ( $col > 0 ? [$row, $col-1] : undef ) }
-method east( $row, $col) { return ( $col < $self->width  ? [$row, $col+1] : undef ) }
+method west( $row, $col) { return ( $col > 0               ? [$row, $col-1] : undef ) }
+method east( $row, $col) { return ( $col < $self->width    ? [$row, $col+1] : undef ) }
+
+method atNorth($row, $col) {
+    my $n = $self->north($row,$col);
+    return defined($n) ? $self->get($n->@*) : undef;
+}
+
+method atSouth($row, $col) {
+    my $n = $self->south($row,$col);
+    return defined($n) ? $self->get($n->@*) : undef;
+}
+
+method atEast($row, $col) {
+    my $n = $self->east($row,$col);
+    return defined($n) ? $self->get($n->@*) : undef;
+}
+
+method atWest($row, $col) {
+    my $n = $self->west($row,$col);
+    return defined($n) ? $self->get($n->@*) : undef;
+}
 
 # Get coordinates of valid positions around the given cell.
 # Returns 2 to 4 values, depending on edges and corners.
@@ -45,6 +65,7 @@ method neighborNESW($r, $c)
                    ( 0 <= $_->[1] <= $self->width() ) }
         ( [$r-1, $c], [$r, $c+1], [$r+1, $c], [$r, $c-1] );
 }
+
 
 # Return list of values and their coordinates,
 # [ a b c d ]
