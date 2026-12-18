@@ -28,6 +28,9 @@ use overload '+' => sub { $_[0]->add($_[1]) };
 method inc($other) { $r += $other->r; $c += $other->c; return $self; }
 use overload '+=' => sub { $_[0]->inc($_[1]) };
 
+method equal($other) { $r == $other->r && $c == $other->c }
+use overload '==' => sub { $_[0]->equal($_[1]) };
+
 method north() { return AOC::Point->new(r => $self->r-1, c => $self->c  ) }
 method south() { return AOC::Point->new(r => $self->r+1, c => $self->c  ) }
 method  east() { return AOC::Point->new(r => $self->r  , c => $self->c+1) }
