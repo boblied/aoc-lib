@@ -36,3 +36,4 @@ method south() { return AOC::Point->new(r => $self->r+1, c => $self->c  ) }
 method  east() { return AOC::Point->new(r => $self->r  , c => $self->c+1) }
 method  west() { return AOC::Point->new(r => $self->r  , c => $self->c-1) }
 
+sub asPoint($r, $c) { AOC::Point->new(r => $r, c => $c) }
