@@ -183,6 +183,20 @@ sub makeGrid($height, $width, $val)
     return AOC::Grid->new(grid=>\@g, height=>$height, width=>$width);
 }
 
+sub makeGridFromString($box)
+{
+    my @g;
+    my $height = -1;
+    my $width  = 0;
+    for my $row ( split("\n", $box) )
+    {
+        $height++;
+        push @g, [ split(//, $row) ];
+    }
+    $width = $g[0]->$#*;
+    return AOC::Grid->new(grid => \@g, height => $height, width => $width);
+}
+
 sub clone($self)
 {
     my @new;
